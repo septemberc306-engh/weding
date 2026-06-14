@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shreya & Shubham's Wedding Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gold: #D4AF37;
+            --deep-pink: #E91E63;
+            --saffron: #FF9933;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #fffaf0;
+        }
+        .cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 1.5rem;
+        }
+        .gradient-text {
+            background: linear-gradient(45deg, var(--deep-pink), var(--saffron));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .heart-beat {
+            animation: beat 1.5s infinite;
+        }
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-4xl mx-auto space-y-8">
+        
+        <!-- Hero Header -->
+        <header class="text-center py-12 glass-card shadow-xl relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-orange-400 via-pink-500 to-yellow-500"></div>
+            <p class="text-gray-600 uppercase tracking-widest text-sm mb-4">Together with their families</p>
+            <h1 class="text-5xl md:text-7xl cursive gradient-text mb-4">Shreya & Shubham</h1>
+            <div class="flex justify-center items-center gap-4 text-2xl text-gray-400">
+                <span class="w-12 h-px bg-gray-300"></span>
+                <comment-tag id="4"><span class="heart-beat text-pink-500">❤️</span></comment-tag id="4" text="<span class=&quot;heart-beat text-pink-500&quot; role=&quot;img&quot; aria-label=&quot;love&quot;>❤️</span>" type="suggestion">
+Adding `role="img"` and `aria-label` ensures that screen readers accurately describe the emoji to visually impaired guests.
+                <span class="w-12 h-px bg-gray-300"></span>
+            </div>
+            <p class="mt-6 text-xl text-gray-700 italic">“Two hearts, one beautiful journey begins…”</p>
+        </header>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="glass-card p-6 text-center shadow-lg border-b-4 border-orange-400">
+                <div class="text-3xl mb-2">📅</div>
+                <h3 class="font-bold text-gray-800">Date</h3>
+                <p class="text-gray-600">July 01, 2026</p>
+            </div>
+            <div class="glass-card p-6 text-center shadow-lg border-b-4 border-pink-500">
+                <div class="text-3xl mb-2">🕑</div>
+                <h3 class="font-bold text-gray-800">Time</h3>
+                <p class="text-gray-600">2:00 PM Onwards</p>
+            </div>
+            <div class="glass-card p-6 text-center shadow-lg border-b-4 border-yellow-500">
+                <div class="text-3xl mb-2">📍</div>
+                <h3 class="font-bold text-gray-800">Venue</h3>
+                <comment-tag id="1"><p class="text-gray-600">Tara Hotel, Itkhori</p></comment-tag id="1" text="<a href=&quot;https://maps.google.com/?q=Tara+Hotel,+Itkhori&quot; target=&quot;_blank&quot; class=&quot;text-gray-600 hover:text-orange-500 underline decoration-dotted transition-colors&quot;>Tara Hotel, Itkhori</a>" type="suggestion">
+Making the venue text a clickable map link adds immense practical value for guests using a digital dashboard to find their way.
+            </div>
+        </div>
+
+        <!-- Interactive Countdown -->
+        <div class="glass-card p-8 text-center shadow-lg">
+            <h2 class="text-2xl font-semibold mb-6 text-gray-800 uppercase tracking-wide">Countdown to Joy</h2>
+            <div id="countdown" class="grid grid-cols-4 gap-4">
+                <div class="bg-white p-4 rounded-lg shadow-inner">
+                    <span id="days" class="block text-3xl font-bold text-pink-600">00</span>
+                    <span class="text-xs uppercase text-gray-500 font-semibold">Days</span>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-inner">
+                    <span id="hours" class="block text-3xl font-bold text-pink-600">00</span>
+                    <span class="text-xs uppercase text-gray-500 font-semibold">Hours</span>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-inner">
+                    <span id="minutes" class="block text-3xl font-bold text-pink-600">00</span>
+                    <span class="text-xs uppercase text-gray-500 font-semibold">Mins</span>
+                </div>
+                <div class="bg-white p-4 rounded-lg shadow-inner">
+                    <span id="seconds" class="block text-3xl font-bold text-pink-600">00</span>
+                    <span class="text-xs uppercase text-gray-500 font-semibold">Secs</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Visual Analytics -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Composition Chart -->
+            <div class="glass-card p-6 shadow-lg">
+                <h3 class="text-lg font-bold mb-4 text-gray-800 border-b pb-2">Celebration Composition</h3>
+                <div class="h-64 flex justify-center">
+                    <comment-tag id="5"><canvas id="compositionChart"></canvas></comment-tag id="5" text="<canvas id=&quot;compositionChart&quot; role=&quot;img&quot; aria-label=&quot;Doughnut chart showing the composition of the celebration: 40% Love, 25% Joy, 20% Tradition, and 15% Celebration&quot;></canvas>" type="suggestion">
+Canvas elements are inherently invisible to screen readers. Adding a role and aria-label provides important context for accessibility.
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="glass-card p-6 shadow-lg">
+                <h3 class="text-lg font-bold mb-4 text-gray-800 border-b pb-2">Event Flow</h3>
+                <div class="space-y-4">
+                    <div class="flex items-start gap-4">
+                        <div class="w-2 h-2 mt-2 rounded-full bg-orange-500"></div>
+                        <div>
+                            <p class="font-bold text-sm">2:00 PM</p>
+                            <p class="text-sm text-gray-600">Arrival of Guests & Welcoming</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-2 h-2 mt-2 rounded-full bg-pink-500"></div>
+                        <div>
+                            <p class="font-bold text-sm">4:00 PM</p>
+                            <p class="text-sm text-gray-600">Ceremony & Rituals</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-2 h-2 mt-2 rounded-full bg-yellow-500"></div>
+                        <div>
+                            <p class="font-bold text-sm">7:00 PM</p>
+                            <p class="text-sm text-gray-600">Dinner & Celebration</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Call to Action -->
+        <footer class="text-center py-10">
+            <div class="inline-block p-1 rounded-full bg-gradient-to-r from-pink-500 to-orange-400">
+                <comment-tag id="2"><button class="px-8 py-3 rounded-full bg-white hover:bg-transparent hover:text-white transition-all font-bold text-gray-800">
+                    RSVP to Bless the Couple
+                </button></comment-tag id="2" text="<a href=&quot;mailto:couple@example.com?subject=RSVP%20for%20Wedding&quot; class=&quot;inline-block px-8 py-3 rounded-full bg-white hover:bg-transparent hover:text-white transition-all font-bold text-gray-800&quot;>
+                    RSVP to Bless the Couple
+                </a>" type="suggestion">
+Changing this `<button>` to an `<a>` tag with a `mailto:` link makes the RSVP functionality instantly usable for guests, rather than being a non-functional decoration.
+            </div>
+            <p class="mt-6 text-gray-500 text-sm">We can't wait to make this occasion memorable with you!</p>
+        </footer>
+    </div>
+
+    <script>
+        // Countdown Logic
+        const weddingDate = new Date('July 1, 2026 14:00:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            <comment-tag id="3">document.getElementById('days').innerText = days < 10 ? '0' + days : days;
+            document.getElementById('hours').innerText = hours < 10 ? '0' + hours : hours;
+            document.getElementById('minutes').innerText = minutes < 10 ? '0' + minutes : minutes;
+            document.getElementById('seconds').innerText = seconds < 10 ? '0' + seconds : seconds;</comment-tag id="3" text="if (distance < 0) {
+                document.getElementById('countdown').innerHTML = '<div class=&quot;col-span-4 text-2xl font-bold text-pink-600&quot;>The beautiful journey has begun! 💍</div>';
+            } else {
+                document.getElementById('days').innerText = days < 10 ? '0' + days : days;
+                document.getElementById('hours').innerText = hours < 10 ? '0' + hours : hours;
+                document.getElementById('minutes').innerText = minutes < 10 ? '0' + minutes : minutes;
+                document.getElementById('seconds').innerText = seconds < 10 ? '0' + seconds : seconds;
+            }" type="suggestion">
+Adding a check for `distance < 0` prevents the countdown from displaying negative numbers once the wedding time has passed, replacing it with a celebratory message instead.
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Chart Logic
+        const ctx = document.getElementById('compositionChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Love', 'Joy', 'Tradition', 'Celebration'],
+                datasets: [{
+                    data: [40, 25, 20, 15],
+                    backgroundColor: ['#E91E63', '#FF9933', '#D4AF37', '#FFC107'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            font: { family: 'Montserrat', size: 10 }
+                        }
+                    }
+                },
+                cutout: '70%'
+            }
+        });
+    </script>
+</body>
+</html>
